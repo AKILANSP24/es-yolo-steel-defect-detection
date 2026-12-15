@@ -1,0 +1,10 @@
+# Relative path placeholder from the repository root.
+# If your dataset is stored elsewhere, set `path` to its directory or update it
+# after running `python scripts/prepare_dataset.py`.
+path: data/NEU-DET-yolo
+train: images/train
+val: images/val
+test: images/test
+
+nc: 6
+names: ['crazing', 'inclusion', 'patches', 'pitted_surface', 'rolled-in_scale', 'scratches']

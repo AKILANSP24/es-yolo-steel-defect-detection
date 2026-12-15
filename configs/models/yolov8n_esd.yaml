@@ -1,0 +1,37 @@
+# ESD-YOLO: YOLOv8n with SPD-Conv (lossless downsampling), ECA (channel attention),
+# and a dilated multi-scale branch (DMS, attention-stripped) inside C2f blocks.
+nc: 6 # NEU-DET: 6 defect classes
+depth_multiple: 0.33
+width_multiple: 0.25
+
+backbone:
+  # [from, number, module, args]
+  - [-1, 1, SPD, [64]] # 0-P1/2
+  - [-1, 1, SPD, [128]] # 1-P2/4
+  - [-1, 3, C2f_ESD, [128, True]] # 2
+  - [-1, 1, SPD, [256]] # 3-P3/8
+  - [-1, 6, C2f_ESD, [256, True]] # 4
+  - [-1, 1, SPD, [512]] # 5-P4/16
+  - [-1, 6, C2f_ESD, [512, True]] # 6
+  - [-1, 1, SPD, [1024]] # 7-P5/32
+  - [-1, 3, C2f_ESD, [1024, True]] # 8
+  - [-1, 1, SPPF, [1024, 5]] # 9
+
+head:
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]] # 10
+  - [[-1, 6], 1, Concat, [1]] # 11
+  - [-1, 3, C2f_ESD, [512]] # 12
+
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]] # 13
+  - [[-1, 4], 1, Concat, [1]] # 14
+  - [-1, 3, C2f_ESD, [256]] # 15 (P3/small objects)
+
+  - [-1, 1, Conv, [256, 3, 2]] # 16
+  - [[-1, 12], 1, Concat, [1]] # 17
+  - [-1, 3, C2f_ESD, [512]] # 18 (P4/medium objects)
+
+  - [-1, 1, Conv, [512, 3, 2]] # 19
+  - [[-1, 9], 1, Concat, [1]] # 20
+  - [-1, 3, C2f_ESD, [1024]] # 21 (P5/large objects)
+
+  - [[15, 18, 21], 1, Detect, [nc]] # 22

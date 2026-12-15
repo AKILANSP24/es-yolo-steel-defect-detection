@@ -1,0 +1,17 @@
+# Pinned dependencies from the project environment.
+# Install PyTorch & torchvision from https://pytorch.org/get-started/locally/
+# matching your CUDA version (or CPU-only) if +cu128 wheels are not needed.
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+ultralytics==8.4.115
+ultralytics-thop==2.1.6
+torch-pruning==1.6.1
+onnx==1.22.0
+onnxruntime==1.28.0
+onnxslim==0.1.95
+numpy==2.4.4
+opencv-python==5.0.0.93
+PyYAML==6.0.3
+scipy==1.18.1
+matplotlib==3.11.1
+pillow==12.2.0

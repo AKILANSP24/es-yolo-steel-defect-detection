@@ -1,0 +1,35 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Training runs and logs
+runs/
+*.log
+wandb/
+
+# Datasets (download separately)
+datasets/
+data/
+NEU-DET/
+
+# Model weights and exports (attached to GitHub Releases)
+weights/*.pt
+*.pt
+*.pth
+*.onnx
+*.engine
+*.cache
+
+# Notebooks & IDEs
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# Environment secrets
+.env
